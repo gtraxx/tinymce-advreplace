@@ -1,11 +1,22 @@
 # Plugin : advreplace pour tinyMCE
 
+![Version TinyMCE](https://img.shields.io/badge/TinyMCE-6%20%7C%207-blue)
+[![License: GPL v3](https://img.shields.io/badge/License-GPL%20v3-blue.svg)](http://www.gnu.org/licenses/gpl-3.0)
+![Statut](https://img.shields.io/badge/projet-Open%20Source-orange)
+![Langue](https://img.shields.io/badge/langue-FR%20%7C%20EN-brightgreen)
+
 **Nom technique :** `advreplace`  
 **Type :** Utilitaire TinyMCE (v6 & v7)  
 **Fonction :** Recherche et remplacement par Regex dans le code source HTML.
 
 ## Description
 **advreplace** est un outil puissant permettant d'effectuer des modifications chirurgicales dans le code HTML généré par l'éditeur, sans obliger l'utilisateur à basculer manuellement en vue "Code Source". Il est capable de nettoyer des attributs invisibles, de reformater des balises et de corriger des liens en masse.
+
+## Soutenir le projet
+
+Si vous souhaitez soutenir le développement, vous pouvez faire un don via PayPal :
+
+[![Faire un don](https://img.shields.io/badge/Donate-PayPal-blue.svg)](https://www.paypal.com/donate/?business=BQBYN3XYGMDML&no_recurring=0&currency_code=EUR)
 
 ### Initialization
 Add the plugin to your TinyMCE setup. It is highly recommended to also include the native `code` plugin to enable the auto-verification feature.
@@ -81,28 +92,9 @@ Voici une liste de formules Regex courantes pour la maintenance de contenu :
 * **Historique (Undo) :** En cas d'erreur de manipulation ou si le résultat de la Regex ne convient pas, utilisez simplement le raccourci **Ctrl+Z** (ou le bouton Annuler) pour revenir instantanément à l'état précédent.
 
 ## Licence
-Ce projet est sous licence MIT.
-Développé par Gerits Aurélien.
-Copyright (c) 2026, Magix CMS.
 
-MIT License
+Ce projet est sous licence **GPLv3**. Voir le fichier [LICENSE](LICENSE) pour plus de détails.
+Copyright (C) 2008 - 2026 Gerits Aurelien (Magix CMS)
+Ce programme est un logiciel libre ; vous pouvez le redistribuer et/ou le modifier selon les termes de la Licence Publique Générale GNU telle que publiée par la Free Software Foundation ; soit la version 3 de la Licence, ou (à votre discrétion) toute version ultérieure.
 
-Copyright (c) 2026 Gerits Aurélien (Magix CMS)
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+---
