@@ -1,5 +1,6 @@
 # Plugin : advreplace pour tinyMCE
 
+[![release](https://img.shields.io/github/release/gtraxx/tinymce-advreplace.svg)](https://github.com/gtraxx/tinymce-advreplace/releases/latest)
 ![Version TinyMCE](https://img.shields.io/badge/TinyMCE-6%20%7C%207-blue)
 [![License: GPL v3](https://img.shields.io/badge/License-GPL%20v3-blue.svg)](http://www.gnu.org/licenses/gpl-3.0)
 ![Statut](https://img.shields.io/badge/projet-Open%20Source-orange)
@@ -18,25 +19,39 @@ Si vous souhaitez soutenir le développement, vous pouvez faire un don via PayPa
 
 [![Faire un don](https://img.shields.io/badge/Donate-PayPal-blue.svg)](https://www.paypal.com/donate/?business=BQBYN3XYGMDML&no_recurring=0&currency_code=EUR)
 
+## Structure du dossier
+Le dossier `plugins/advreplace` doit contenir les fichiers suivants pour fonctionner :
+* `plugin.js` (Cœur du plugin)
+* `formulas.json` (Votre bibliothèque de règles)
+* `langs/fr_FR.js` (Fichier de traduction)
+
 ### Initialization
 Add the plugin to your TinyMCE setup. It is highly recommended to also include the native `code` plugin to enable the auto-verification feature.
 
 ```javascript
 tinymce.init({
     selector: '#editor',
-    
+
     // 1. Register the plugin
-    plugins: 'code advreplace', 
-    
+    plugins: 'code advreplace',
+
     // 2. Add the button to your toolbar
     toolbar: 'undo redo | advreplace code | bold italic',
-    
+
     // 3. (Optional) Add to the menu bar
     menu: {
         tools: { title: 'Tools', items: 'advreplace code' }
     }
 });
 ```
+## Nouveautés de la v2.0
+
+La version 2.0 transforme cet utilitaire en une véritable **station de nettoyage intelligente**, idéale pour traiter le contenu généré par IA (ChatGPT, Gemini) ou les copier-coller depuis Word.
+
+* **Bibliothèque Externe (JSON)** : Plus besoin de toucher au code JS. Toutes vos formules Regex sont stockées dans `formulas.json`.
+* **Recherche Dynamique** : Filtrez instantanément parmi des dizaines de règles (ex: tapez "SEO" ou "Gemini").
+* **Auto-Remplissage** : La sélection d'un preset remplit automatiquement les champs de recherche et de remplacement.
+* **Internationalisation** : Support natif des fichiers de langue (fr_FR inclus par défaut).
 
 ## Guide d'utilisation rapide
 
@@ -85,6 +100,23 @@ Voici une liste de formules Regex courantes pour la maintenance de contenu :
 | **Supprimer les classes commençant par "tmp-"** | `\s+class=["']tmp-[^"']*["']` | *(Laisser vide)* |
 | **Passer les liens HTTP en HTTPS** | `href="http://` | `href="https://` |
 | **Corriger les chemins d'images absolus** | `src="http://monsite.com/img/` | `src="/img/` |
+
+## Personnalisation (formulas.json)
+Vous pouvez ajouter vos propres règles dans le fichier formulas.json à la racine du plugin.
+
+### Format attendu :
+
+```json
+{
+  "name": "Catégorie : Nom de l'action",
+  "find": "Votre_Regex_Echappée",
+  "replace": "Valeur_de_Remplacement"
+}
+```
+⚠️ Important : En JSON, les backslashes doivent être doublés.
+
+* Pour cibler un espace `\s`, écrivez `\\s`.
+* Pour cibler une quote `"`, échappez-la `\"`.
 
 ## Sécurité et Annulation
 
